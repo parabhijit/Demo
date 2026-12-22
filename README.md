@@ -20,45 +20,7 @@ The **Task tracker** is a small internal app of the kind every team builds: a **
 
 All data is made up and kept in memory, so there is no database, no sign-in and no setup beyond the tools. The API is 4 small files and the page is 5 components, so the audience can follow every line on screen.
 
-### The problem the demo solves
 
-Imagine this message from a user:
-
-> "The tracker says **3 tasks are overdue**, but one of them, *Update onboarding guide*, is **due today**. It isn't late yet."
-
-The user is right. The rule should be *a task is overdue when it is not done and its due date is **before** today*. The code says *on or before* today (`<=` instead of `<`), so every task due today counts as overdue. The page shows **Overdue 3** when it should show **2**.
-
-It is a one-character, off-by-one-day bug: the kind that is common in real code, easy to see on screen, and easy to prove with a test.
-
-### Why one bug runs through the whole demo
-
-Instead of showing Copilot features as separate tricks, every step moves the same story forward. That is how the features are used in real work:
-
-| Stage of real work | Copilot feature | Demo step |
-| --- | --- | --- |
-| See the app and the complaint | (none yet) | 1 |
-| Tell Copilot how the team works | Instructions files, `AGENTS.md` | 2 |
-| Turn repeated requests into team commands | Prompt files | 3 |
-| Hand focused jobs to specialists, with guardrails | Custom agents, hooks | 4 |
-| Check against the live system, not just the code | MCP | 5 |
-| Change existing code safely: spec, test first, then fix | Spec-driven development | 6 |
-| Confirm the fix | (recap) | 7 |
-
-### What to say at the start (about 1 minute)
-
-> "For the next part we'll use one small app: a task tracker with a .NET API and a React page, the same stack you use every day. A user has reported a problem: the tracker counts a task as overdue on the day it's due. We'll use Copilot to understand the app, teach it our rules, reuse team commands, hand work to specialist agents, check the live app through MCP, and finally fix the bug properly from a spec, test first. Each step adds one Copilot feature."
-
-### Five messages the audience should leave with
-
-1. **Write it down once.** Copilot follows the rules in your instructions files, so you stop repeating them in every prompt.
-2. **Reuse, don't retype.** Prompt files and custom agents turn good prompts into team tools that give everyone the same quality.
-3. **Guardrails are built in, not hoped for.** Agents get only the tools they need, and hooks can block actions such as `git push`.
-4. **Give Copilot real context.** MCP connects it to live systems and documentation, not just the code in the editor.
-5. **Prove it with tests.** For changes to existing code, write the spec and a failing test first, then make the smallest fix.
-
-### Safety net
-
-Each branch already contains the **result** of the previous step's live demo. If Copilot does something unexpected on screen, switch to the next branch and show the prepared result.
 
 ---
 
